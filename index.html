@@ -1,11 +1,1201 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=./20260618工程师之家（第一期）电子书.html">
-  <title>工程师之家 · 2026年第01期</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173d5f">
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/pages/page-01.webp" as="image" fetchpriority="high">
+<meta name="description" content="《工程师之家》2026年第01期离线数字阅读版">
+<title>工程师之家 · 2026年第01期</title>
+<style>
+:root {
+  --bg: #eee9df;
+  --paper: #fffdf8;
+  --paper-soft: #f7f2e9;
+  --ink: #172638;
+  --muted: #66717e;
+  --line: #ded6c9;
+  --navy: #173d5f;
+  --navy-deep: #0d2b43;
+  --teal: #4a9fad;
+  --sand: #d6b66f;
+  --shadow: 0 18px 55px rgba(31, 43, 54, .12);
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --sans: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --reading-size: 18px;
+  --sidebar: 314px;
+}
+
+[data-theme="dark"] {
+  --bg: #111820;
+  --paper: #17212b;
+  --paper-soft: #1c2935;
+  --ink: #ebeee9;
+  --muted: #a8b2ba;
+  --line: #344251;
+  --navy: #67b6c3;
+  --navy-deep: #d8edf0;
+  --teal: #6bc0ca;
+  --sand: #d9bd7d;
+  --shadow: 0 18px 55px rgba(0, 0, 0, .3);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input { font: inherit; }
+button { color: inherit; }
+::selection { background: rgba(74, 159, 173, .26); }
+
+.progress-rail {
+  position: fixed;
+  inset: 0 0 auto var(--sidebar);
+  height: 3px;
+  z-index: 80;
+  background: transparent;
+}
+.progress-bar {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--sand));
+  transition: width .15s linear;
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 100;
+  width: var(--sidebar);
+  display: flex;
+  flex-direction: column;
+  color: #e9f0f3;
+  background:
+    radial-gradient(circle at 25% 0%, rgba(85, 169, 183, .28), transparent 30%),
+    linear-gradient(160deg, #143a59, #0b263b 70%);
+  box-shadow: 12px 0 40px rgba(9, 27, 42, .16);
+  transition: transform .25s ease;
+}
+.brand {
+  padding: 30px 26px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+.brand-label {
+  color: #9dcbd2;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.brand h1 {
+  margin: 8px 0 3px;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+.brand p {
+  margin: 0;
+  color: #b9ccd5;
+  font-size: 12px;
+}
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 13px 28px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,.2) transparent;
+}
+.nav-home,
+.nav-link {
+  width: 100%;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.nav-home {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 10px;
+  background: rgba(255,255,255,.06);
+  font-size: 13px;
+}
+.nav-home:hover, .nav-home.active { background: rgba(255,255,255,.12); }
+.nav-section {
+  margin: 20px 10px 7px;
+  color: #92b4c2;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+.nav-link {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #d4e0e5;
+  font-size: 13px;
+  line-height: 1.55;
+  transition: background .18s ease, color .18s ease;
+}
+.nav-link span { color: #7fa9b8; font-variant-numeric: tabular-nums; }
+.nav-link:hover { background: rgba(255,255,255,.07); }
+.nav-link.active { color: white; background: rgba(89, 177, 190, .18); }
+.nav-link.active::before {
+  content: "";
+  position: absolute;
+  inset: 9px auto 9px 0;
+  width: 2px;
+  border-radius: 2px;
+  background: #70c0ca;
+}
+.sidebar-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px 18px;
+  border-top: 1px solid rgba(255,255,255,.1);
+  color: #8facb9;
+  font-size: 11px;
+}
+.sidebar-foot button {
+  border: 0;
+  background: none;
+  color: #b5ccd5;
+  cursor: pointer;
+}
+
+.shell {
+  min-height: 100vh;
+  margin-left: var(--sidebar);
+  padding-top: 68px;
+}
+.topbar {
+  position: fixed;
+  inset: 0 0 auto var(--sidebar);
+  z-index: 70;
+  height: 68px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 0 28px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line), transparent 20%);
+  background: color-mix(in srgb, var(--paper), transparent 7%);
+  backdrop-filter: blur(14px);
+}
+.topbar-left { min-width: 0; display: flex; align-items: center; gap: 12px; }
+.menu-button {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  cursor: pointer;
+}
+.crumb {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.crumb strong { color: var(--ink); font-weight: 600; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.icon-button, .mode-button {
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.icon-button {
+  width: 38px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
+.mode-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 13px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.icon-button:hover, .mode-button:hover {
+  border-color: var(--teal);
+  background: var(--paper-soft);
+}
+
+.home-screen {
+  min-height: calc(100vh - 68px);
+  display: grid;
+  grid-template-columns: minmax(330px, 460px) minmax(320px, 560px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 7vw, 100px);
+  padding: 48px clamp(24px, 5vw, 72px);
+}
+.cover-wrap {
+  position: relative;
+  max-width: 430px;
+  justify-self: end;
+}
+.cover-image {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - 142px);
+  object-fit: contain;
+  border-radius: 5px;
+  box-shadow: 0 24px 65px rgba(18, 38, 56, .26);
+}
+.digital-badge {
+  position: absolute;
+  right: 16px;
+  bottom: 17px;
+  padding: 7px 11px;
+  color: #f7fbfc;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 99px;
+  background: rgba(7, 28, 44, .72);
+  backdrop-filter: blur(8px);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.home-copy { max-width: 520px; }
+.home-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.home-kicker::before {
+  content: "";
+  width: 32px;
+  height: 2px;
+  background: var(--teal);
+}
+.home-copy h2 {
+  margin: 19px 0 17px;
+  font-family: var(--serif);
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: 1.08;
+  letter-spacing: .06em;
+}
+.home-deck {
+  max-width: 470px;
+  margin: 0 0 26px;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.95;
+}
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 27px;
+}
+.cover-meta span {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--muted);
+  background: var(--paper);
+  font-size: 11px;
+}
+.primary-button {
+  min-width: 164px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  background: var(--navy);
+  box-shadow: 0 9px 24px rgba(20, 58, 89, .2);
+  cursor: pointer;
+  font-weight: 700;
+}
+[data-theme="dark"] .primary-button { color: #10202c; }
+.primary-button:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.home-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 34px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.home-index strong { display: block; color: var(--ink); font-family: var(--serif); font-size: 19px; }
+
+.reading {
+  width: min(920px, calc(100% - 56px));
+  margin: 0 auto;
+  padding: 58px 0 78px;
+}
+.article-sheet {
+  position: relative;
+  padding: clamp(34px, 6vw, 70px) clamp(24px, 7vw, 82px) 48px;
+  border: 1px solid color-mix(in srgb, var(--line), transparent 15%);
+  border-radius: 4px 18px 4px 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.article-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(var(--teal), var(--navy));
+}
+.article-kicker {
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.article-title {
+  margin: 16px 0 20px;
+  font-family: var(--serif);
+  font-size: clamp(29px, 4vw, 45px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: .025em;
+}
+.article-lead {
+  max-width: 760px;
+  margin: 0 0 21px;
+  padding-left: 17px;
+  border-left: 3px solid var(--sand);
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: calc(var(--reading-size) + 1px);
+  line-height: 1.85;
+}
+.article-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 38px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+}
+.article-body {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--reading-size);
+  line-height: 2.05;
+  letter-spacing: .015em;
+}
+.article-body p {
+  margin: 0 0 1.1em;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  overflow-wrap: anywhere;
+}
+.article-body p:first-letter { margin-left: 0; }
+.contents-heading {
+  margin: 34px 0 12px;
+  color: var(--navy);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+.contents-heading:first-child { margin-top: 0; }
+.contents-heading p { margin: 0 0 5px; text-align: left; }
+.contents-list {
+  margin-bottom: 35px;
+  border-top: 1px solid var(--line);
+}
+.contents-item {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.contents-item span {
+  color: var(--teal);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.contents-item strong {
+  font-size: calc(var(--reading-size) - 1px);
+  font-weight: 600;
+  line-height: 1.6;
+}
+.honor-list { position: relative; }
+.honor-line {
+  margin: 25px 0 5px !important;
+  color: var(--navy);
+  font-family: var(--sans) !important;
+  font-size: calc(var(--reading-size) - 1px);
+  font-weight: 700;
+  line-height: 1.6 !important;
+  text-align: left !important;
+}
+.honor-meta {
+  margin: 0 0 3px !important;
+  color: var(--muted);
+  font-size: calc(var(--reading-size) - 3px) !important;
+  line-height: 1.7 !important;
+}
+.closing-motto {
+  display: grid;
+  min-height: 430px;
+  place-content: center;
+  gap: 8px;
+  text-align: center;
+}
+.closing-motto p {
+  margin: 0 !important;
+  color: var(--navy);
+  font-size: clamp(25px, 4vw, 38px);
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-align: center !important;
+}
+
+.source-pages {
+  margin-top: 52px;
+  padding-top: 23px;
+  border-top: 1px solid var(--line);
+}
+.source-pages summary {
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+.source-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.source-thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper-soft);
+  cursor: zoom-in;
+}
+.source-thumb img { display: block; width: 100%; aspect-ratio: 595 / 836; object-fit: cover; }
+.source-thumb span {
+  display: block;
+  padding: 6px 4px;
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+}
+.article-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 22px;
+}
+.pager-button {
+  flex: 1;
+  min-height: 54px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px 12px 4px 12px;
+  background: var(--paper);
+  box-shadow: 0 7px 20px rgba(25, 37, 50, .06);
+  cursor: pointer;
+  text-align: left;
+}
+.pager-button:last-child { text-align: right; }
+.pager-button small { display: block; margin-bottom: 3px; color: var(--muted); font-size: 9px; letter-spacing: .08em; }
+.pager-button strong { font-family: var(--serif); font-size: 13px; font-weight: 600; }
+
+.original-view {
+  display: block;
+  min-height: calc(100vh - 68px);
+  padding: 34px 26px 48px;
+}
+.original-shell { width: min(1120px, 100%); margin: 0 auto; }
+.original-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.original-controls button {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  cursor: pointer;
+}
+.original-controls button:disabled { cursor: default; opacity: .35; }
+.page-count {
+  min-width: 116px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.page-stage {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(18, 34, 47, .13);
+}
+.page-stage img {
+  display: block;
+  width: min(100%, 940px);
+  max-height: calc(100vh - 180px);
+  object-fit: contain;
+  cursor: zoom-in;
+  box-shadow: 0 18px 48px rgba(20, 31, 42, .2);
+}
+
+.search-dialog {
+  width: min(760px, calc(100% - 30px));
+  max-height: min(720px, calc(100vh - 50px));
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 28px 90px rgba(7, 19, 30, .3);
+}
+.search-dialog::backdrop { background: rgba(7, 18, 28, .55); backdrop-filter: blur(4px); }
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  background: transparent;
+  font-size: 17px;
+}
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+.search-close {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 20px;
+}
+.search-results { max-height: 590px; overflow-y: auto; padding: 9px; }
+.search-empty { padding: 38px 20px; color: var(--muted); text-align: center; }
+.search-result {
+  width: 100%;
+  padding: 13px 14px;
+  border: 0;
+  border-radius: 9px;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.search-result:hover { background: var(--paper-soft); }
+.search-result small { color: var(--teal); font-size: 10px; font-weight: 700; }
+.search-result strong { display: block; margin: 4px 0 6px; font-family: var(--serif); font-size: 15px; }
+.search-result p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.search-result mark { color: inherit; background: rgba(214, 182, 111, .38); }
+
+.zoom-dialog {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 24px;
+  border: 0;
+  background: rgba(6, 14, 21, .94);
+}
+.zoom-dialog::backdrop { background: rgba(6, 14, 21, .94); }
+.zoom-dialog img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 48px);
+  margin: auto;
+  object-fit: contain;
+}
+.zoom-close {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50%;
+  color: white;
+  background: rgba(0,0,0,.3);
+  cursor: pointer;
+  font-size: 22px;
+}
+
+.mobile-scrim {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(5, 16, 25, .45);
+}
+[hidden] { display: none !important; }
+
+@media (max-width: 920px) {
+  :root { --sidebar: 300px; }
+  .sidebar { transform: translateX(-105%); }
+  body.sidebar-open .sidebar { transform: translateX(0); }
+  body.sidebar-open .mobile-scrim { display: block; }
+  .shell, .topbar { margin-left: 0; }
+  .topbar { left: 0; padding: 0 16px; }
+  .progress-rail { left: 0; }
+  .menu-button { display: grid; place-items: center; }
+  .home-screen {
+    grid-template-columns: minmax(260px, 360px) 1fr;
+    gap: 30px;
+    padding: 34px 24px;
+  }
+  .home-copy h2 { font-size: 40px; }
+  .reading { width: min(760px, calc(100% - 30px)); padding-top: 32px; }
+}
+
+@media (max-width: 680px) {
+  .topbar { height: 60px; }
+  .shell { padding-top: 60px; }
+  .mode-button #modeLabel { display: none; }
+  .mode-button { width: 38px; justify-content: center; padding: 0; }
+  .top-actions { gap: 5px; }
+  .home-screen {
+    display: block;
+    min-height: auto;
+    padding: 24px 18px 48px;
+  }
+  .cover-wrap { width: min(74vw, 330px); margin: 0 auto 30px; }
+  .cover-image { max-height: 58vh; }
+  .home-copy { margin: 0 auto; }
+  .home-copy h2 { font-size: 43px; margin-top: 13px; }
+  .home-deck { font-size: 15px; }
+  .reading { width: calc(100% - 16px); padding: 10px 0 40px; }
+  .article-sheet {
+    padding: 30px 22px 34px;
+    border-radius: 0 13px 0 13px;
+  }
+  .article-title { font-size: 28px; }
+  .article-body { font-size: var(--reading-size); line-height: 1.95; }
+  .contents-item { grid-template-columns: 37px 1fr; gap: 8px; }
+  .source-grid { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .article-pager { display: block; }
+  .pager-button { width: 100%; margin-bottom: 9px; text-align: left !important; }
+  .original-view { padding: 18px 8px 30px; }
+  .page-stage img { max-height: calc(100vh - 154px); }
+  .original-controls { gap: 5px; }
+  .original-controls button { padding: 8px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+</style>
 </head>
 <body>
-  <p><a href="./20260618工程师之家（第一期）电子书.html">打开电子书</a></p>
+<div class="progress-rail" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+
+<aside class="sidebar" id="sidebar" aria-label="电子书目录">
+  <div class="brand">
+    <div class="brand-label">Engineers' Home</div>
+    <h1>工程师之家</h1>
+    <p>2026年第01期 · 数字阅读版</p>
+  </div>
+  <nav class="sidebar-nav" id="sidebarNav">
+    <button class="nav-home" data-home type="button"><span>⌂</span><span>封面与开始阅读</span></button>
+  </nav>
+  <div class="sidebar-foot">
+    <span>58 页 · 离线单文件</span>
+    <button type="button" id="themeButton" aria-label="切换深色模式">切换主题</button>
+  </div>
+</aside>
+<div class="mobile-scrim" id="mobileScrim"></div>
+
+<div class="shell">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-button" id="menuButton" type="button" aria-label="打开目录">☰</button>
+      <div class="crumb" id="crumb"><strong>工程师之家</strong>　2026年第01期</div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-button" id="searchButton" type="button" aria-label="搜索全文" title="搜索全文">⌕</button>
+      <button class="mode-button" id="modeButton" type="button" title="切换文字阅读版与原版页面">
+        <span aria-hidden="true">▤</span><span id="modeLabel">原版页面</span>
+      </button>
+      <button class="icon-button" id="fontButton" type="button" aria-label="调整正文字号" title="调整正文字号">Aa</button>
+      <button class="icon-button" id="themeTopButton" type="button" aria-label="切换深色模式" title="切换深色模式">◐</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="home-screen" id="homeScreen">
+      <div class="cover-wrap">
+        <img class="cover-image" id="coverImage" src="assets/pages/page-01.webp" loading="eager" fetchpriority="high" decoding="async" alt="《工程师之家》2026年第01期封面">
+        <span class="digital-badge">DIGITAL EDITION</span>
+      </div>
+      <div class="home-copy">
+        <div class="home-kicker">通讯简报 · 内部交流</div>
+        <h2>工程师<br>之家</h2>
+        <p class="home-deck">记录协会工作动态，呈现工程科技人才的创新实践，连接高校、企业与每一位工程师。</p>
+        <div class="cover-meta">
+          <span>2026年第01期</span>
+          <span>山东省工程师协会主编</span>
+          <span>全文可搜索</span>
+        </div>
+        <button class="primary-button" id="startReading" type="button">开始阅读　→</button>
+        <div class="home-index">
+          <div><strong>58</strong>原刊页面</div>
+          <div><strong>23</strong>篇内容</div>
+          <div><strong>2</strong>种阅读视图</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reading" id="readingView" hidden>
+      <article class="article-sheet">
+        <div class="article-kicker" id="articleKicker"></div>
+        <h1 class="article-title" id="articleTitle"></h1>
+        <p class="article-lead" id="articleLead"></p>
+        <div class="article-meta" id="articleMeta"></div>
+        <div class="article-body" id="articleBody"></div>
+        <details class="source-pages">
+          <summary>查看本篇文章的原版页面</summary>
+          <div class="source-grid" id="sourceGrid"></div>
+        </details>
+      </article>
+      <nav class="article-pager" aria-label="文章翻页">
+        <button class="pager-button" id="prevArticle" type="button"><small>上一篇</small><strong></strong></button>
+        <button class="pager-button" id="nextArticle" type="button"><small>下一篇</small><strong></strong></button>
+      </nav>
+    </section>
+
+    <section class="original-view" id="originalView" hidden>
+      <div class="original-shell">
+        <div class="original-controls">
+          <button type="button" id="prevPage">← 上一页</button>
+          <span class="page-count" id="pageCount"></span>
+          <button type="button" id="nextPage">下一页 →</button>
+        </div>
+        <div class="page-stage">
+          <img id="originalPage" alt="原版页面">
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog class="search-dialog" id="searchDialog">
+  <div class="search-box">
+    <span aria-hidden="true">⌕</span>
+    <input id="searchInput" type="search" autocomplete="off" placeholder="搜索标题或正文内容">
+    <button class="search-close" id="searchClose" type="button" aria-label="关闭搜索">×</button>
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</dialog>
+
+<dialog class="zoom-dialog" id="zoomDialog">
+  <button class="zoom-close" id="zoomClose" type="button" aria-label="关闭放大页面">×</button>
+  <img id="zoomImage" alt="放大后的原版页面">
+</dialog>
+
+<script>(async function bootBook() {
+  let BOOK;
+  try {
+    const response = await fetch("book-data.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    BOOK = await response.json();
+  } catch (error) {
+    document.body.innerHTML =
+      '<main style="max-width:720px;margin:14vh auto;padding:24px;font-family:sans-serif">' +
+      '<h1>电子书数据加载失败</h1><p>请刷新页面后重试。</p></main>';
+    console.error(error);
+    return;
+  }
+
+
+
+const state = {
+  mode: "reading",
+  articleIndex: 0,
+  pageNumber: 1,
+  searchQuery: "",
+  fontSize: Number(localStorage.getItem("engineerHome.fontSize") || 18),
+};
+
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+const homeScreen = $("#homeScreen");
+const readingView = $("#readingView");
+const originalView = $("#originalView");
+const articleKicker = $("#articleKicker");
+const articleTitle = $("#articleTitle");
+const articleLead = $("#articleLead");
+const articleMeta = $("#articleMeta");
+const articleBody = $("#articleBody");
+const sourceGrid = $("#sourceGrid");
+const prevArticle = $("#prevArticle");
+const nextArticle = $("#nextArticle");
+const pageCount = $("#pageCount");
+const originalPage = $("#originalPage");
+const progressBar = $("#progressBar");
+const sidebarNav = $("#sidebarNav");
+const searchDialog = $("#searchDialog");
+const searchInput = $("#searchInput");
+const searchResults = $("#searchResults");
+const zoomDialog = $("#zoomDialog");
+const zoomImage = $("#zoomImage");
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function pageLabel(pageNumber) {
+  const printed = Number(pageNumber) - 4;
+  return printed >= 1 ? `原刊第 ${printed} 页` : `PDF 第 ${pageNumber} 页`;
+}
+
+function pageRange(article) {
+  const first = Math.max(1, Number(article.pages[0]) - 4);
+  const last = Math.max(1, Number(article.pages[article.pages.length - 1]) - 4);
+  return first === last ? `原刊第 ${first} 页` : `原刊第 ${first}-${last} 页`;
+}
+
+function buildNavigation() {
+  let currentSection = "";
+  const fragment = document.createDocumentFragment();
+  BOOK.articles.forEach((article, index) => {
+    if (article.section !== currentSection) {
+      currentSection = article.section;
+      const heading = document.createElement("div");
+      heading.className = "nav-section";
+      heading.textContent = currentSection;
+      fragment.appendChild(heading);
+    }
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "nav-link";
+    button.dataset.articleIndex = index;
+    button.innerHTML = `<span>${String(index + 1).padStart(2, "0")}</span><span>${escapeHtml(article.title)}</span>`;
+    fragment.appendChild(button);
+  });
+  sidebarNav.appendChild(fragment);
+}
+
+function updateActiveNavigation() {
+  $$(".nav-link").forEach((item) => {
+    item.classList.toggle("active", Number(item.dataset.articleIndex) === state.articleIndex && state.mode === "reading" && !readingView.hidden);
+  });
+  $$(".nav-home").forEach((item) => item.classList.toggle("active", !homeScreen.hidden));
+}
+
+function showHome() {
+  state.mode = "reading";
+  homeScreen.hidden = false;
+  readingView.hidden = true;
+  originalView.hidden = true;
+  $("#crumb").innerHTML = "<strong>工程师之家</strong>　2026年第01期";
+  $("#modeLabel").textContent = "原版页面";
+  updateActiveNavigation();
+  window.scrollTo({ top: 0, behavior: "instant" });
+  history.replaceState(null, "", location.pathname);
+  closeSidebar();
+  updateProgress();
+}
+
+function renderArticle(index, updateHash = true) {
+  state.mode = "reading";
+  state.articleIndex = Math.max(0, Math.min(BOOK.articles.length - 1, index));
+  const article = BOOK.articles[state.articleIndex];
+  homeScreen.hidden = true;
+  readingView.hidden = false;
+  originalView.hidden = true;
+  $("#modeLabel").textContent = "原版页面";
+
+  articleKicker.textContent = article.section;
+  articleTitle.textContent = article.title;
+  articleLead.textContent = article.lead || "";
+  articleLead.hidden = !article.lead;
+  articleMeta.innerHTML = `<span>${escapeHtml(pageRange(article))}</span><span>·</span><span>${article.pages.length} 个原版页面</span>`;
+  articleBody.innerHTML = article.bodyHtml;
+  sourceGrid.innerHTML = article.pages.map((pageNumber) =>
+    `<button class="source-thumb" type="button" data-open-page="${pageNumber}">
+      <img src="${BOOK.pages[pageNumber]}" alt="${pageLabel(pageNumber)}" loading="lazy">
+      <span>${pageLabel(pageNumber)}</span>
+    </button>`
+  ).join("");
+
+  const previous = BOOK.articles[state.articleIndex - 1];
+  const next = BOOK.articles[state.articleIndex + 1];
+  prevArticle.disabled = !previous;
+  nextArticle.disabled = !next;
+  prevArticle.querySelector("strong").textContent = previous ? previous.title : "已到达开头";
+  nextArticle.querySelector("strong").textContent = next ? next.title : "已到达刊尾";
+
+  $("#crumb").innerHTML = `<strong>${escapeHtml(article.section)}</strong>　${escapeHtml(article.title)}`;
+  document.title = `${article.title} · 工程师之家`;
+  localStorage.setItem("engineerHome.lastArticle", state.articleIndex);
+  state.pageNumber = article.pages[0];
+  if (updateHash) history.pushState({ article: article.id }, "", `#${article.id}`);
+  updateActiveNavigation();
+  closeSidebar();
+  window.scrollTo({ top: 0, behavior: "instant" });
+  updateProgress();
+}
+
+function renderOriginal(pageNumber, articleIndex = state.articleIndex) {
+  state.mode = "original";
+  state.articleIndex = articleIndex;
+  state.pageNumber = Math.max(1, Math.min(58, Number(pageNumber)));
+  homeScreen.hidden = true;
+  readingView.hidden = true;
+  originalView.hidden = false;
+  const article = BOOK.articles[state.articleIndex];
+  originalPage.src = BOOK.pages[state.pageNumber];
+  originalPage.alt = `${article.title}，${pageLabel(state.pageNumber)}`;
+  pageCount.textContent = `${state.pageNumber} / 58 · ${pageLabel(state.pageNumber)}`;
+  $("#prevPage").disabled = state.pageNumber <= 1;
+  $("#nextPage").disabled = state.pageNumber >= 58;
+  $("#crumb").innerHTML = `<strong>原版页面</strong>　${escapeHtml(article.title)}`;
+  $("#modeLabel").textContent = "文字阅读";
+  updateActiveNavigation();
+  updateProgress();
+}
+
+function toggleMode() {
+  if (homeScreen.hidden === false) {
+    renderArticle(state.articleIndex);
+    return;
+  }
+  if (state.mode === "reading") {
+    renderOriginal(BOOK.articles[state.articleIndex].pages[0]);
+  } else {
+    renderArticle(state.articleIndex, false);
+  }
+}
+
+function updateProgress() {
+  let progress = 0;
+  if (!homeScreen.hidden) {
+    progress = 0;
+  } else if (state.mode === "original") {
+    progress = state.pageNumber / 58;
+  } else {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const withinArticle = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+    progress = (state.articleIndex + 0.15 + withinArticle * 0.85) / BOOK.articles.length;
+  }
+  progressBar.style.width = `${Math.max(0, Math.min(1, progress)) * 100}%`;
+}
+
+function openSearch() {
+  searchDialog.showModal();
+  searchInput.value = state.searchQuery;
+  searchInput.focus();
+  renderSearchResults(state.searchQuery);
+}
+
+function makeSnippet(text, query) {
+  if (!query) return text.slice(0, 100) + (text.length > 100 ? "…" : "");
+  const normalized = text.toLowerCase();
+  const position = normalized.indexOf(query.toLowerCase());
+  if (position < 0) return text.slice(0, 100) + (text.length > 100 ? "…" : "");
+  const start = Math.max(0, position - 42);
+  const end = Math.min(text.length, position + query.length + 72);
+  const snippet = text.slice(start, end);
+  const escaped = escapeHtml(snippet);
+  const safeQuery = escapeHtml(query).replace(/[.*+?^${}()|[\]\\]/g, "\$&");
+  return (start ? "…" : "") + escaped.replace(new RegExp(`(${safeQuery})`, "gi"), "<mark>$1</mark>") + (end < text.length ? "…" : "");
+}
+
+function renderSearchResults(query) {
+  const cleanQuery = query.trim();
+  state.searchQuery = cleanQuery;
+  const normalized = cleanQuery.toLowerCase();
+  const results = BOOK.articles.filter((article) => {
+    if (!normalized) return true;
+    return article.title.toLowerCase().includes(normalized) || article.plainText.toLowerCase().includes(normalized);
+  });
+  if (!results.length) {
+    searchResults.innerHTML = '<div class="search-empty">没有找到相关内容，请尝试更短的关键词。</div>';
+    return;
+  }
+  searchResults.innerHTML = results.map((article) =>
+    `<button class="search-result" type="button" data-result-id="${article.id}">
+      <small>${escapeHtml(article.section)}</small>
+      <strong>${escapeHtml(article.title)}</strong>
+      <p>${makeSnippet(article.plainText, cleanQuery)}</p>
+    </button>`
+  ).join("");
+}
+
+function setFontSize(size) {
+  state.fontSize = Math.max(16, Math.min(24, size));
+  document.documentElement.style.setProperty("--reading-size", `${state.fontSize}px`);
+  localStorage.setItem("engineerHome.fontSize", state.fontSize);
+}
+
+function toggleTheme() {
+  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = nextTheme;
+  localStorage.setItem("engineerHome.theme", nextTheme);
+  document.querySelector('meta[name="theme-color"]').content = nextTheme === "dark" ? "#17212b" : "#173d5f";
+}
+
+function closeSidebar() {
+  document.body.classList.remove("sidebar-open");
+}
+
+function openPageZoom(pageNumber) {
+  zoomImage.src = BOOK.pages[pageNumber];
+  zoomImage.alt = pageLabel(pageNumber);
+  zoomDialog.showModal();
+}
+
+function pageFromHash() {
+  const id = location.hash.slice(1);
+  if (!id || id === "home") return null;
+  const index = BOOK.articles.findIndex((article) => article.id === id);
+  return index >= 0 ? index : null;
+}
+
+buildNavigation();
+$("#coverImage").src = BOOK.pages["1"];
+setFontSize(state.fontSize);
+
+const savedTheme = localStorage.getItem("engineerHome.theme");
+if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+
+$("#startReading").addEventListener("click", () => renderArticle(0));
+$$(".nav-home").forEach((button) => button.addEventListener("click", showHome));
+sidebarNav.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-article-index]");
+  if (button) renderArticle(Number(button.dataset.articleIndex));
+});
+prevArticle.addEventListener("click", () => {
+  if (state.articleIndex > 0) renderArticle(state.articleIndex - 1);
+});
+nextArticle.addEventListener("click", () => {
+  if (state.articleIndex < BOOK.articles.length - 1) renderArticle(state.articleIndex + 1);
+});
+sourceGrid.addEventListener("click", (event) => {
+  const thumb = event.target.closest("[data-open-page]");
+  if (thumb) renderOriginal(Number(thumb.dataset.openPage));
+});
+$("#modeButton").addEventListener("click", toggleMode);
+$("#prevPage").addEventListener("click", () => renderOriginal(state.pageNumber - 1));
+$("#nextPage").addEventListener("click", () => renderOriginal(state.pageNumber + 1));
+originalPage.addEventListener("click", () => openPageZoom(state.pageNumber));
+$("#menuButton").addEventListener("click", () => document.body.classList.add("sidebar-open"));
+$("#mobileScrim").addEventListener("click", closeSidebar);
+$$("#themeButton, #themeTopButton").forEach((button) => button.addEventListener("click", toggleTheme));
+$("#fontButton").addEventListener("click", () => {
+  const next = state.fontSize >= 24 ? 16 : state.fontSize + 2;
+  setFontSize(next);
+});
+$("#searchButton").addEventListener("click", openSearch);
+$("#searchClose").addEventListener("click", () => searchDialog.close());
+searchDialog.addEventListener("click", (event) => {
+  if (event.target === searchDialog) searchDialog.close();
+});
+searchInput.addEventListener("input", (event) => renderSearchResults(event.target.value));
+searchResults.addEventListener("click", (event) => {
+  const result = event.target.closest("[data-result-id]");
+  if (!result) return;
+  const index = BOOK.articles.findIndex((article) => article.id === result.dataset.resultId);
+  if (index >= 0) {
+    searchDialog.close();
+    renderArticle(index);
+  }
+});
+$("#zoomClose").addEventListener("click", () => zoomDialog.close());
+zoomDialog.addEventListener("click", (event) => {
+  if (event.target === zoomDialog) zoomDialog.close();
+});
+
+window.addEventListener("scroll", updateProgress, { passive: true });
+window.addEventListener("resize", updateProgress);
+window.addEventListener("popstate", () => {
+  const index = pageFromHash();
+  if (index === null) showHome();
+  else renderArticle(index, false);
+});
+window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeSidebar();
+    if (searchDialog.open) searchDialog.close();
+    if (zoomDialog.open) zoomDialog.close();
+  }
+  const typing = ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName);
+  if (typing || !homeScreen.hidden) return;
+  if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    if (state.mode === "original" && state.pageNumber > 1) renderOriginal(state.pageNumber - 1);
+    else if (state.mode === "reading" && state.articleIndex > 0) renderArticle(state.articleIndex - 1);
+  }
+  if (event.key === "ArrowRight") {
+    event.preventDefault();
+    if (state.mode === "original" && state.pageNumber < 58) renderOriginal(state.pageNumber + 1);
+    else if (state.mode === "reading" && state.articleIndex < BOOK.articles.length - 1) renderArticle(state.articleIndex + 1);
+  }
+});
+
+const initialIndex = pageFromHash();
+if (initialIndex === null) {
+  showHome();
+} else {
+  renderArticle(initialIndex, false);
+}
+
+})();</script>
 </body>
 </html>
